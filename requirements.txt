@@ -1,0 +1,15 @@
+# Основные зависимости
+pillow>=10.0
+pillow-heif>=0.16
+numpy>=1.26
+
+# OCR: встроенный Windows OCR (Windows 10/11). Без этих пакетов программа
+# работает, но текст на фото не распознаётся (документы и счётчики по тексту
+# не определяются). Альтернатива — установленный в системе Tesseract.
+winrt-Windows.Media.Ocr>=2.0; sys_platform == "win32"
+winrt-Windows.Graphics.Imaging>=2.0; sys_platform == "win32"
+winrt-Windows.Storage.Streams>=2.0; sys_platform == "win32"
+winrt-Windows.Globalization>=2.0; sys_platform == "win32"
+winrt-Windows.Foundation>=2.0; sys_platform == "win32"
+winrt-Windows.Foundation.Collections>=2.0; sys_platform == "win32"
+winrt-runtime>=2.0; sys_platform == "win32"

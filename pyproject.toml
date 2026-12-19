@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smart-media-sorter"
+dynamic = ["version"]
+description = "Безопасная сортировка фото, видео и медиархивов с планом, OCR и поиском дубликатов"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{name = "Alexey Terekhov"}]
+keywords = ["photos", "videos", "media-sorter", "duplicates", "ocr", "tkinter", "pHash"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Environment :: Win32 (MS Windows)",
+  "Intended Audience :: End Users/Desktop",
+  "Natural Language :: Russian",
+  "Operating System :: Microsoft :: Windows",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Multimedia :: Graphics",
+  "Topic :: Utilities",
+]
+dependencies = ["Pillow>=10.0", "numpy>=1.26"]
+
+[project.optional-dependencies]
+heif = ["pillow-heif>=0.16"]
+windows-ocr = [
+  "winrt-Windows.Media.Ocr>=2.0; sys_platform == 'win32'",
+  "winrt-Windows.Graphics.Imaging>=2.0; sys_platform == 'win32'",
+  "winrt-Windows.Storage.Streams>=2.0; sys_platform == 'win32'",
+  "winrt-Windows.Globalization>=2.0; sys_platform == 'win32'",
+  "winrt-Windows.Foundation>=2.0; sys_platform == 'win32'",
+  "winrt-Windows.Foundation.Collections>=2.0; sys_platform == 'win32'",
+  "winrt-runtime>=2.0; sys_platform == 'win32'",
+]
+all = [
+  "pillow-heif>=0.16",
+  "winrt-Windows.Media.Ocr>=2.0; sys_platform == 'win32'",
+  "winrt-Windows.Graphics.Imaging>=2.0; sys_platform == 'win32'",
+  "winrt-Windows.Storage.Streams>=2.0; sys_platform == 'win32'",
+  "winrt-Windows.Globalization>=2.0; sys_platform == 'win32'",
+  "winrt-Windows.Foundation>=2.0; sys_platform == 'win32'",
+  "winrt-Windows.Foundation.Collections>=2.0; sys_platform == 'win32'",
+  "winrt-runtime>=2.0; sys_platform == 'win32'",
+]
+dev = ["build>=1.2", "twine>=5.0"]
+
+[project.urls]
+Homepage = "https://github.com/ejik-labs/smart-media-sorter"
+Repository = "https://github.com/ejik-labs/smart-media-sorter"
+Issues = "https://github.com/ejik-labs/smart-media-sorter/issues"
+PyPI = "https://pypi.org/project/smart-media-sorter/"
+
+[project.scripts]
+smart-media-sorter = "photosort.cli:main"
+photosort = "photosort.cli:main"
+
+[project.gui-scripts]
+smart-media-sorter-gui = "photosort.gui:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "photosort.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["photosort*", "smart_media_sorter*"]
+

@@ -1,0 +1,21 @@
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    filevers=(1, 3, 0, 0), prodvers=(1, 3, 0, 0),
+    mask=0x3f, flags=0x0, OS=0x40004, fileType=0x1, subtype=0x0, date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo([
+      StringTable('041904B0', [
+        StringStruct('CompanyName', 'Ejik Labs'),
+        StringStruct('FileDescription', 'Smart Media Sorter'),
+        StringStruct('FileVersion', '1.3.0'),
+        StringStruct('InternalName', 'SmartMediaSorter'),
+        StringStruct('LegalCopyright', 'Copyright © 2026 Alexey Terekhov'),
+        StringStruct('OriginalFilename', 'SmartMediaSorter.exe'),
+        StringStruct('ProductName', 'Smart Media Sorter'),
+        StringStruct('ProductVersion', '1.3.0')
+      ])
+    ]),
+    VarFileInfo([VarStruct('Translation', [0x0419, 1200])])
+  ]
+)

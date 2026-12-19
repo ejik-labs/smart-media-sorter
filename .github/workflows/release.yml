@@ -1,0 +1,72 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install application and build tools
+        run: python -m pip install ".[all]" pyinstaller
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Build Windows executable
+        shell: pwsh
+        run: python -m PyInstaller --noconfirm --clean --distpath release SmartMediaSorter.spec
+      - name: Package Windows executable
+        shell: pwsh
+        run: |
+          $version = python -c "from photosort import __version__; print(__version__)"
+          $stage = "release\SmartMediaSorter-$version-windows-x64"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item "release\SmartMediaSorter.exe", LICENSE, README.md -Destination $stage
+          Compress-Archive -Path "$stage\*" -DestinationPath "release\SmartMediaSorter-$version-windows-x64.zip"
+          Remove-Item -Recurse -Force $stage
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SmartMediaSorter-Windows
+          path: |
+            release/SmartMediaSorter.exe
+            release/SmartMediaSorter-*-windows-x64.zip
+      - name: Publish GitHub Release files
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Smart Media Sorter ${{ github.ref_name }}
+          body_path: RELEASE_NOTES.md
+          files: |
+            release/SmartMediaSorter.exe
+            release/SmartMediaSorter-*-windows-x64.zip
+
+  python-packages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install build twine
+      - run: python -m build
+      - run: python -m twine check dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Python-distributions
+          path: dist/*
+      - name: Attach Python distributions
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*

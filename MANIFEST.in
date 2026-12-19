@@ -1,0 +1,3 @@
+include README.md LICENSE requirements.txt
+recursive-include photosort *.py
+recursive-include smart_media_sorter *.py
