@@ -2,9 +2,9 @@
 
 APP_NAME = "Smart Media Sorter"
 PACKAGE_NAME = "smart-media-sorter"
-AUTHOR = "Alexey Terekhov"
+AUTHOR = "Ejik Labs"
 RELEASE_DATE = "19.12.2026"
 HOMEPAGE = "https://github.com/ejik-labs/smart-media-sorter"
 PYPI_URL = "https://pypi.org/project/smart-media-sorter/"
-COPYRIGHT = "Copyright © 2026 Alexey Terekhov"
+COPYRIGHT = "Copyright © 2026 Ejik Labs"
 LICENSE = "MIT"

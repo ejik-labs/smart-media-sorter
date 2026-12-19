@@ -9,7 +9,7 @@ description = "Безопасная сортировка фото, видео и
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
-authors = [{name = "Alexey Terekhov"}]
+authors = [{name = "Ejik Labs"}]
 keywords = ["photos", "videos", "media-sorter", "duplicates", "ocr", "tkinter", "pHash"]
 classifiers = [
   "Development Status :: 4 - Beta",
