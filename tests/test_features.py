@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import csv
+import os
 import shutil
 import sys
 import tempfile
@@ -813,6 +814,8 @@ class HeifFallbackTests(unittest.TestCase):
 # ---------------------------------------------------------------------------
 
 @unittest.skipUnless(ocr.available(), "OCR-движок недоступен (нет winrt-* и Tesseract)")
+@unittest.skipIf(os.environ.get("CI") == "true",
+                 "реальный OCR зависит от языков и шрифтов конкретной ОС")
 class OcrSmokeTests(unittest.TestCase):
     def test_recognize_synthetic_meter(self):
         tmp = Path(tempfile.mkdtemp(prefix="photosort_ocr_"))
